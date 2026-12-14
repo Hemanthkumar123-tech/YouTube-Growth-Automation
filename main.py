@@ -30,7 +30,7 @@ def extract_channel_identifier():
     if channel_id:
         return ("id", channel_id)
     if handle:
-        return ("forHandle", handle.lstrip("@"))
+        return ("forHandle", handle if handle.startswith("@") else f"@{handle}")
 
     # Optional: accept a channel URL later without requiring it now.
     if channel_url:
